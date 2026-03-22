@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+
 import FadeUp from "@/components/public/FadeUp";
 import { restaurantInfo } from "@/lib/data";
 
@@ -306,12 +306,16 @@ export default function ContactPage() {
 
                 {/* Location Image */}
                 <div className="border border-gold/20 overflow-hidden">
-                  <Image
-                    src="/images/contact-location.png"
-                    alt="Marc's Cuisine location"
-                    width={600}
-                    height={300}
-                    className="w-full h-auto object-cover"
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3578.5!2d-80.1288!3d26.1608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9014c1e07e8f7%3A0x1234567890!2s1201+NE+38th+St%2C+Oakland+Park%2C+FL+33334!5e0!3m2!1sen!2sus!4v1"
+                    width="100%"
+                    height="250"
+                    style={{ border: 0 }}
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title="Marc's Cuisine Location"
+                    className="w-full"
                   />
                 </div>
               </div>

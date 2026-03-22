@@ -89,11 +89,12 @@ export default function AdminDashboardPage() {
                 <th className="text-left text-ivory/40 font-normal px-5 py-3 text-xs uppercase tracking-wider">Total</th>
                 <th className="text-left text-ivory/40 font-normal px-5 py-3 text-xs uppercase tracking-wider">Status</th>
                 <th className="text-left text-ivory/40 font-normal px-5 py-3 text-xs uppercase tracking-wider">Date</th>
+                <th className="px-5 py-3"></th>
               </tr>
             </thead>
             <tbody>
               {recentOrders.map((order) => (
-                <tr key={order.id} className="border-b border-gold/5 last:border-0 hover:bg-white/[0.02] transition-colors">
+                <tr key={order.id} className="border-b border-gold/5 last:border-0 hover:bg-white/[0.02] transition-colors cursor-pointer">
                   <td className="px-5 py-3 text-ivory/60">#{order.id}</td>
                   <td className="px-5 py-3 text-ivory">{order.customerName}</td>
                   <td className="px-5 py-3 text-ivory/60">
@@ -107,6 +108,9 @@ export default function AdminDashboardPage() {
                     <StatusBadge status={order.status} colors={orderStatusColors} />
                   </td>
                   <td className="px-5 py-3 text-ivory/40">{formatDateTime(order.createdAt)}</td>
+                  <td className="px-5 py-3">
+                    <Link href="/admin/orders" className="text-gold text-xs font-body hover:text-gold/80 underline">View</Link>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -134,11 +138,12 @@ export default function AdminDashboardPage() {
                 <th className="text-left text-ivory/40 font-normal px-5 py-3 text-xs uppercase tracking-wider">Subject</th>
                 <th className="text-left text-ivory/40 font-normal px-5 py-3 text-xs uppercase tracking-wider">Status</th>
                 <th className="text-left text-ivory/40 font-normal px-5 py-3 text-xs uppercase tracking-wider">Date</th>
+                <th className="px-5 py-3"></th>
               </tr>
             </thead>
             <tbody>
               {recentInquiries.map((inquiry) => (
-                <tr key={inquiry.id} className="border-b border-gold/5 last:border-0 hover:bg-white/[0.02] transition-colors">
+                <tr key={inquiry.id} className="border-b border-gold/5 last:border-0 hover:bg-white/[0.02] transition-colors cursor-pointer">
                   <td className="px-5 py-3 text-ivory/60">#{inquiry.id}</td>
                   <td className="px-5 py-3 text-ivory">{inquiry.name}</td>
                   <td className="px-5 py-3 text-ivory/60">{inquiry.subject}</td>
@@ -146,6 +151,9 @@ export default function AdminDashboardPage() {
                     <StatusBadge status={inquiry.status} colors={inquiryStatusColors} />
                   </td>
                   <td className="px-5 py-3 text-ivory/40">{formatDateTime(inquiry.createdAt)}</td>
+                  <td className="px-5 py-3">
+                    <Link href="/admin/inquiries" className="text-gold text-xs font-body hover:text-gold/80 underline">View</Link>
+                  </td>
                 </tr>
               ))}
             </tbody>

@@ -31,6 +31,7 @@ export default function AdminOrdersPage() {
   const [activeTab, setActiveTab] = useState<Order["status"] | "all">("all");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
+  const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
   const filtered = useMemo(() => {
     let result = orders;
@@ -106,6 +107,7 @@ export default function AdminOrdersPage() {
               <th className="text-left text-ivory/40 font-normal px-5 py-3 text-xs uppercase tracking-wider">Type</th>
               <th className="text-left text-ivory/40 font-normal px-5 py-3 text-xs uppercase tracking-wider">Status</th>
               <th className="text-left text-ivory/40 font-normal px-5 py-3 text-xs uppercase tracking-wider">Date</th>
+              <th className="text-left text-ivory/40 font-normal px-5 py-3 text-xs uppercase tracking-wider">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -159,11 +161,19 @@ export default function AdminOrdersPage() {
                   </select>
                 </td>
                 <td className="px-5 py-3 text-ivory/40">{formatDateTime(order.createdAt)}</td>
+                <td className="px-5 py-3">
+                  <button
+                    onClick={() => setSelectedOrder(order)}
+                    className="text-gold text-xs font-body hover:text-gold/80 transition-colors underline"
+                  >
+                    View
+                  </button>
+                </td>
               </tr>
             ))}
             {paged.length === 0 && (
               <tr>
-                <td colSpan={7} className="px-5 py-8 text-center text-ivory/30">
+                <td colSpan={8} className="px-5 py-8 text-center text-ivory/30">
                   No orders found.
                 </td>
               </tr>
@@ -194,6 +204,103 @@ export default function AdminOrdersPage() {
             >
               Next
             </button>
+          </div>
+        </div>
+      )}
+      {/* Slide-over panel */}
+      {selectedOrder && (
+        <div className="fixed inset-0 z-50 flex justify-end">
+          <div className="absolute inset-0 bg-black/50" onClick={() => setSelectedOrder(null)} />
+          <div className="relative w-full max-w-md bg-[#0a1520] border-l border-gold/20 overflow-y-auto">
+            <div className="p-6 space-y-6">
+              {/* Header */}
+              <div className="flex items-center justify-between">
+                <h2 className="font-display text-xl text-ivory">Order #{selectedOrder.id}</h2>
+                <button onClick={() => setSelectedOrder(null)} className="text-ivory/40 hover:text-ivory text-xl">&times;</button>
+              </div>
+
+              {/* Status */}
+              <div>
+                <p className="text-ivory/40 text-xs font-body uppercase tracking-wider mb-2">Status</p>
+                <select
+                  value={selectedOrder.status}
+                  onChange={(e) => {
+                    const newStatus = e.target.value as Order["status"];
+                    updateStatus(selectedOrder.id, newStatus);
+                    setSelectedOrder({ ...selectedOrder, status: newStatus });
+                  }}
+                  className="bg-white/5 border border-gold/20 rounded px-3 py-2 text-ivory font-body text-sm outline-none w-full"
+                >
+                  {statuses.filter((s) => s !== "all").map((s) => (
+                    <option key={s} value={s} className="bg-midnight text-ivory">{s}</option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Customer Info */}
+              <div>
+                <p className="text-ivory/40 text-xs font-body uppercase tracking-wider mb-2">Customer</p>
+                <div className="space-y-1 text-sm font-body">
+                  <p className="text-ivory">{selectedOrder.customerName}</p>
+                  <p className="text-ivory/60">{selectedOrder.customerEmail}</p>
+                  <p className="text-ivory/60">{selectedOrder.customerPhone}</p>
+                </div>
+              </div>
+
+              {/* Fulfillment */}
+              <div>
+                <p className="text-ivory/40 text-xs font-body uppercase tracking-wider mb-2">Fulfillment</p>
+                <p className="text-ivory font-body text-sm capitalize">{selectedOrder.fulfillmentType}</p>
+                {selectedOrder.address && <p className="text-ivory/60 font-body text-sm mt-1">{selectedOrder.address}</p>}
+              </div>
+
+              {/* Items */}
+              <div>
+                <p className="text-ivory/40 text-xs font-body uppercase tracking-wider mb-2">Items</p>
+                <div className="space-y-2">
+                  {selectedOrder.items.map((item, idx) => (
+                    <div key={idx} className="flex justify-between text-sm font-body">
+                      <span className="text-ivory">{item.quantity}x {item.name}</span>
+                      <span className="text-ivory/60">${(item.price * item.quantity).toFixed(2)}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Totals */}
+              <div className="border-t border-gold/10 pt-4 space-y-2">
+                <div className="flex justify-between text-sm font-body">
+                  <span className="text-ivory/60">Subtotal</span>
+                  <span className="text-ivory">${selectedOrder.subtotal.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between text-sm font-body">
+                  <span className="text-ivory/60">Tax</span>
+                  <span className="text-ivory">${selectedOrder.tax.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between text-sm font-body">
+                  <span className="text-ivory/60">Tip</span>
+                  <span className="text-ivory">${selectedOrder.tip.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between text-sm font-body font-medium pt-2 border-t border-gold/10">
+                  <span className="text-gold">Total</span>
+                  <span className="text-gold">${selectedOrder.total.toFixed(2)}</span>
+                </div>
+              </div>
+
+              {/* Special Instructions */}
+              {selectedOrder.specialInstructions && (
+                <div>
+                  <p className="text-ivory/40 text-xs font-body uppercase tracking-wider mb-2">Special Instructions</p>
+                  <p className="text-ivory/60 font-body text-sm bg-white/5 rounded p-3">{selectedOrder.specialInstructions}</p>
+                </div>
+              )}
+
+              {/* Date */}
+              <div>
+                <p className="text-ivory/40 text-xs font-body uppercase tracking-wider mb-2">Order Date</p>
+                <p className="text-ivory font-body text-sm">{formatDateTime(selectedOrder.createdAt)}</p>
+              </div>
+            </div>
           </div>
         </div>
       )}

@@ -20,7 +20,8 @@
       "WebFetch(domain:en.wikipedia.org)",
       "WebFetch(domain:www.savorythoughts.com)",
       "WebFetch(domain:foreignfork.com)",
-      "WebFetch(domain:izzycooking.com)"
+      "WebFetch(domain:izzycooking.com)",
+      "mcp__vercel__deploy_to_vercel"
     ]
   },
   "enableAllProjectMcpServers": true,
