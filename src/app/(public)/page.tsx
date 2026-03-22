@@ -86,7 +86,7 @@ export default function HomePage() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
-                href="/contact"
+                href="/reservations"
                 className="border border-gold text-gold px-8 py-3 text-sm tracking-widest uppercase font-body hover:bg-gold hover:text-midnight transition-colors duration-300"
               >
                 Reserve a Table

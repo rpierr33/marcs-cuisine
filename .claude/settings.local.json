@@ -21,7 +21,8 @@
       "WebFetch(domain:www.savorythoughts.com)",
       "WebFetch(domain:foreignfork.com)",
       "WebFetch(domain:izzycooking.com)",
-      "mcp__vercel__deploy_to_vercel"
+      "mcp__vercel__deploy_to_vercel",
+      "Bash(npx vercel:*)"
     ]
   },
   "enableAllProjectMcpServers": true,

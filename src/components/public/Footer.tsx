@@ -95,10 +95,11 @@ export default function Footer() {
               {[
                 { href: "/menu", label: "Menu" },
                 { href: "/order", label: "Order Online" },
+                { href: "/reservations", label: "Reservations" },
                 { href: "/events", label: "Events" },
                 { href: "/services", label: "Private Dining" },
                 { href: "/about", label: "About Us" },
-                { href: "/contact", label: "Reservations" },
+                { href: "/contact", label: "Contact" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link
