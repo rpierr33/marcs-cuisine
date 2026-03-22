@@ -54,8 +54,9 @@ export interface Service {
 export const restaurantInfo = {
   name: "Marc's Cuisine",
   tagline: "The Art of Haitian Fine Dining",
-  address: "1201 NE 38th St, Oakland Park, FL 33334, USA",
-  phone: "(954) 903-5253",
+  cuisine: "Caribbean Food",
+  address: "1201 NE 38th St, Oakland Park, FL 33334",
+  phone: "(954) 990-4360",
   email: "info@marcscuisine.com",
   hours: {
     "Tue–Thu": "5pm–10pm",
@@ -64,7 +65,8 @@ export const restaurantInfo = {
     "Mon": "Closed",
   },
   social: {
-    instagram: "https://instagram.com/marcscuisine",
+    instagram: "https://instagram.com/Marcs_Cuisine",
+    tiktok: "https://tiktok.com/@Marcs_Cuisine",
     facebook: "https://facebook.com/marcscuisine",
   },
 };
